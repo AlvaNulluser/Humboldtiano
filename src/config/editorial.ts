@@ -18,5 +18,5 @@ export const EDITORIAL_CONFIG: EditorialConfig = {
   edition: "Edición Digital",
   location: "Caracas, Venezuela",
   institution: "Universidad Alejandro de Humboldt",
-  siteUrl: "https://el-humboldtiano.vercel.app",
+  siteUrl: "https://humboldtiano.vercel.app",
 };

@@ -38,8 +38,8 @@ velocidad, accesibilidad y bajo consumo de recursos.
 ## Instalación
 
 ```bash
-git clone git@github.com:Jvske-max/El_Humboldtiano.git
-cd El_Humboldtiano
+git clone git@github.com:AlvaNulluser/Humboldtiano.git
+cd Humboldtiano
 npm install
 ```
 

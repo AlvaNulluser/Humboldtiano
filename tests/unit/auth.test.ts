@@ -168,6 +168,50 @@ it("returns 302 redirect to GitHub authorize URL", async () => {
         "redirect_uri=http%3A%2F%2Flocalhost%3A3000%2Fapi%2Fauth",
       );
     });
+
+    it("allows the production origin by default when ALLOWED_ORIGINS is unset", async () => {
+      vi.stubEnv("GITHUB_CLIENT_ID", "cid");
+      vi.stubEnv("GITHUB_CLIENT_SECRET", "csec");
+      vi.stubEnv("ALLOWED_ORIGINS", "");
+      vi.resetModules();
+
+      const { default: handler } = await import("../../api/auth");
+      const req = mockReq({
+        headers: { "x-forwarded-proto": "https", host: "humboldtiano.vercel.app" },
+      });
+      const res = mockRes();
+
+      await handler(req as never, res as never);
+
+      expect(res._status).toBe(302);
+      expect(res._redirectUrl).toContain(
+        "redirect_uri=https%3A%2F%2Fhumboldtiano.vercel.app%2Fapi%2Fauth",
+      );
+
+      const rejected = mockRes();
+      await handler(
+        mockReq({
+          headers: { "x-forwarded-proto": "https", host: "evil.example" },
+        }) as never,
+        rejected as never,
+      );
+      expect(rejected._status).toBe(403);
+      expect(rejected._body).toContain(
+        "Origin https://evil.example is not allowed.",
+      );
+
+      const oldDomain = mockRes();
+      await handler(
+        mockReq({
+          headers: {
+            "x-forwarded-proto": "https",
+            host: "el-humboldtiano.vercel.app",
+          },
+        }) as never,
+        oldDomain as never,
+      );
+      expect(oldDomain._status).toBe(403);
+    });
   });
 
   // ── Scenario: Successful token exchange → HTML with string postMessage ──

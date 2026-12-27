@@ -6,7 +6,7 @@
     { "source": "/admin", "destination": "/admin/", "permanent": false }
   ],
   "env": {
-    "CMS_BACKEND_REPO": "AlvaNulluser/El_Humboldtiano",
-    "SITE_URL": "https://el-humboldtiano.vercel.app"
+    "CMS_BACKEND_REPO": "AlvaNulluser/Humboldtiano",
+    "SITE_URL": "https://humboldtiano.vercel.app"
   }
 }

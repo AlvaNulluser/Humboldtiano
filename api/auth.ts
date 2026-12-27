@@ -27,7 +27,7 @@ const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET || "";
 const SCOPE = "repo";
 const ALLOWED_ORIGINS = (
   process.env.ALLOWED_ORIGINS ||
-  "https://el-humboldtiano.vercel.app,http://localhost:4321,http://localhost:3000"
+  "https://humboldtiano.vercel.app,http://localhost:4321,http://localhost:3000"
 ).split(",");
 
 /**
@@ -83,7 +83,7 @@ export default async function handler(
   }
 
   const protocol = req.headers["x-forwarded-proto"] || "https";
-  const host = req.headers.host || "el-humboldtiano.vercel.app";
+  const host = req.headers.host || "humboldtiano.vercel.app";
   const origin = `${protocol}://${host}`;
 
   const code = req.query.code as string | undefined;

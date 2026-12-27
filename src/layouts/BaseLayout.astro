@@ -16,7 +16,7 @@ const {
   image = "/src/assets/image-pred.jpg",
 } = Astro.props;
 
-const baseUrl = Astro.site || "https://el-humboldtiano.vercel.app";
+const baseUrl = Astro.site || "https://humboldtiano.vercel.app";
 const canonicalUrl = new URL(Astro.url.pathname, baseUrl).href;
 const ogImage = image.startsWith("http") ? image : new URL(image, baseUrl).href;
 ---

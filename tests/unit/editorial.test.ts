@@ -8,6 +8,6 @@ describe("Editorial Newspaper Configuration", () => {
     expect(EDITORIAL_CONFIG.edition).toBe("Edición Digital");
     expect(EDITORIAL_CONFIG.location).toBe("Caracas, Venezuela");
     expect(EDITORIAL_CONFIG.institution).toBe("Universidad Alejandro de Humboldt");
-    expect(EDITORIAL_CONFIG.siteUrl).toBe("https://el-humboldtiano.vercel.app");
+    expect(EDITORIAL_CONFIG.siteUrl).toBe("https://humboldtiano.vercel.app");
   });
 });

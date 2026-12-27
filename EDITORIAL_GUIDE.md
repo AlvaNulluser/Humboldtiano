@@ -16,7 +16,7 @@
 
 ## Acceso al CMS
 
-1. Andá al sitio desplegado: `https://el-humboldtiano.vercel.app/admin`
+1. Andá al sitio desplegado: `https://humboldtiano.vercel.app/admin`
 2. Iniciá sesión con tu cuenta de GitHub (te pedirá autorizar la aplicación)
 3. Vas a ver el panel con los artículos existentes
 
